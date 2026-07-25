@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIKY ATELIER | Belleza Profesional</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Estilos Modo Oscuro */
+        .dark-mode {
+            background-color: #111111 !important;
+            color: #e5e7eb !important;
+        }
+
+        .dark-mode header {
+            background-color: #1a1a1a !important;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #262626 !important;
+            color: #ffffff !important;
+        }
+
+        .dark-mode .bg-gradient-to-r {
+            background: #1a1a1a !important;
+        }
+
+        .dark-mode .text-gray-800,
+        .dark-mode .text-\[\#111111\] {
+            color: #ffffff !important;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a3a3a3 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-[#faf7f5] text-gray-800 antialiased">
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header class="fixed w-full top-0 left-0 bg-white/95 backdrop-blur-md z-50 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-widest text-[#111111]">
+                NICTE G_A<span class="text-[#d4af37]">.</span>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#" class="font-medium text-[#111111] hover:text-[#d4af37] transition-colors">
+                    Inicio
+                </a>
+
+                <a href="#servicios" class="font-medium text-gray-600 hover:text-[#d4af37] transition-colors">
+                    Servicios
+                </a>
+
+                <a href="#precios" class="font-medium text-gray-600 hover:text-[#d4af37] transition-colors">
+                    Precios
+                </a>
+
+                <a href="#galeria" class="font-medium text-gray-600 hover:text-[#d4af37] transition-colors">
+                    Galería
+                </a>
+
+                <button onclick="abrirModal('Cita General')" class="font-medium text-gray-600 hover:text-[#d4af37] transition-colors cursor-pointer">
+                    Citas
+                </button>
+
+                <!-- BOTÓN MODO OSCURO -->
+                <button id="theme-toggle" class="text-xl text-gray-600 hover:text-[#d4af37] transition-colors cursor-pointer">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div id="authContainer">
+                    <a href="login.html" class="bg-[#111111] text-white px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-[#d4af37] hover:shadow-lg transition-all duration-300">
+                        Iniciar Sesión
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO -->
+    <section class="relative min-h-screen pt-24 flex items-center bg-gradient-to-r from-[#f7f3f0] to-[#eae1da] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full relative z-10">
+
+            <div class="space-y-6 max-w-xl">
+                <span class="inline-block bg-[#d4af37]/10 text-[#d4af37] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                    Estudio de Belleza Premium
+                </span>
+
+                <h1 class="text-5xl lg:text-6xl font-extrabold text-[#111111] leading-tight">
+                    Bienvenida a <br>
+                    <span class="text-[#d4af37] relative after:content-[''] after:absolute after:w-full after:h-[6px] after:bg-[#d4af37]/20 after:left-0 after:bottom-2">
+                        Niky Atelier Beauty
+                    </span>
+                </h1>
+
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Resalta tu belleza con maquillaje profesional y diseño de uñas exclusivo.
+                    Disfruta de una atención premium totalmente personalizada en nuestro atelier.
+                </p>
+
+                <div class="pt-4 flex flex-wrap gap-4">
+                    <button onclick="abrirModal('Cita General')" class="bg-[#111111] text-white text-base font-bold px-8 py-4 rounded-full shadow-xl shadow-black/10 hover:bg-[#d4af37] hover:shadow-[#d4af37]/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                        Agendar Cita
+                        <i class="fa-solid fa-calendar-days ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="carrusel" class="relative w-full h-[450px] lg:h-[550px] rounded-[2rem] overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 w-full h-full transition-opacity duration-700 slide opacity-100">
+                    <img src="img/WhatsApp Image 2026-07-17 at 11.54.35 PM.jpeg" alt="Slide 1" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                </div>
+
+                <div class="absolute inset-0 w-full h-full transition-opacity duration-700 slide opacity-0">
+                    <img src="img/GLAM.jpg" alt="Slide 2" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                </div>
+
+                <div class="absolute inset-0 w-full h-full transition-opacity duration-700 slide opacity-0">
+                    <img src="img/SOCIAL.jpg" alt="Slide 3" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section id="servicios" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-[#111111] mb-2">
+                Servicios Exclusivos
+            </h2>
+
+            <p class="text-gray-500 max-w-lg mx-auto mb-16">
+                Especialistas en resaltar tu estilo con acabados profesionales e impecables.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <a href="galeria-maquillaje.html" class="block text-center p-8 bg-[#faf7f5] rounded-3xl border border-gray-100 hover:border-[#d4af37] hover:bg-white hover:shadow-xl transition-all duration-300 group cursor-pointer">
+                    <div class="w-14 h-14 bg-[#d4af37]/10 rounded-2xl flex items-center justify-center text-[#d4af37] text-2xl mb-6 mx-auto group-hover:bg-[#d4af37] group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-[#111111] mb-3">
+                        Maquillaje
+                    </h3>
+
+                    <p class="text-gray-600 text-sm mb-4">
+                        Social, Glam, Novias y Quinceañeras. Diseños de alta gama que duran toda la noche.
+                    </p>
+
+                    <span class="text-xs font-bold text-[#d4af37] uppercase tracking-wider inline-flex items-center group-hover:translate-x-2 transition-transform duration-300">
+                        Ver Álbum Completo
+                        <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </span>
+                </a>
+
+                <div onclick="abrirModal('Diseño de Uñas')" class="p-8 bg-[#faf7f5] rounded-3xl border border-gray-100 hover:border-[#d4af37] hover:bg-white hover:shadow-xl transition-all duration-300 group text-center cursor-pointer">
+                    <div class="w-14 h-14 bg-[#d4af37]/10 rounded-2xl flex items-center justify-center text-[#d4af37] text-2xl mb-6 mx-auto group-hover:bg-[#d4af37] group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-hand-sparkles"></i>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-[#111111] mb-3">
+                        Uñas
+                    </h3>
+
+                    <p class="text-gray-600 text-sm">
+                        Gelish, acrílico esculpido y nail art personalizado con acabados perfectos de larga duración.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PRECIOS -->
+    <section id="precios" class="py-24 bg-[#faf7f5] border-t border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 text-center">
+            <span class="text-[#d4af37] text-xs font-bold uppercase tracking-widest block mb-2">
+                Tarifas de Maquillaje
+            </span>
+
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-[#111111] mb-4">
+                Nuestros Servicios y Costos
+            </h2>
+
+            <p class="text-gray-500 max-w-md mx-auto mb-16">
+                Elige el servicio ideal para tu evento. Todos nuestros maquillajes incluyen preparación de piel premium y pestañas.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+
+                <!-- SOCIAL -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="img/SOCIAL.jpg" alt="Maquillaje Social" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <div class="absolute top-3 left-3 bg-[#111111]/80 backdrop-blur-sm text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">
+                            Social
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col flex-grow text-left">
+                        <h3 class="text-lg font-bold text-[#111111] mb-1">
+                            Social
+                        </h3>
+
+                        <p class="text-gray-500 text-xs mb-4">
+                            Ideal para eventos de día, graduaciones o invitadas.
+                        </p>
+
+                        <div class="text-2xl font-extrabold text-[#111111] mb-4 border-t border-b border-gray-50 py-2 bg-gray-50/50 text-center rounded-xl">
+                            $650
+                            <span class="text-xs text-gray-500 font-normal">MXN</span>
+                        </div>
+
+                        <button onclick="abrirModal('Maquillaje Social ($650)')" class="mt-auto block w-full bg-[#111111] hover:bg-[#d4af37] text-white text-center py-2.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-colors duration-300 cursor-pointer">
+                            Agendar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SOCIAL GLAM -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col hover:shadow-xl transition-all duration-300 group relative">
+                    <div class="absolute top-3 right-3 bg-[#d4af37] text-white text-[9px] font-bold px-2.5 py-1 rounded-full uppercase z-10">
+                        Popular
+                    </div>
+
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="img/GLAM.jpg" alt="Social Glam" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <div class="absolute top-3 left-3 bg-[#111111]/80 backdrop-blur-sm text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">
+                            Glam
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col flex-grow text-left">
+                        <h3 class="text-lg font-bold text-[#111111] mb-1">
+                            Social Glam
+                        </h3>
+
+                        <p class="text-gray-500 text-xs mb-4">
+                            Técnicas cargadas, cortes, glitter y ojos de impacto.
+                        </p>
+
+                        <div class="text-2xl font-extrabold text-[#111111] mb-4 border-t border-b border-gray-50 py-2 bg-gray-50/50 text-center rounded-xl">
+                            $750
+                            <span class="text-xs text-gray-500 font-normal">MXN</span>
+                        </div>
+
+                        <button onclick="abrirModal('Maquillaje Social Glam ($750)')" class="mt-auto block w-full bg-[#111111] hover:bg-[#d4af37] text-white text-center py-2.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-colors duration-300 cursor-pointer">
+                            Agendar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUINCEAÑERA -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="img/QUINCEAÑERA.jpg" alt="Quinceañera" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <div class="absolute top-3 left-3 bg-[#111111]/80 backdrop-blur-sm text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">
+                            XV Años
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col flex-grow text-left">
+                        <h3 class="text-lg font-bold text-[#111111] mb-1">
+                            Quinceañera
+                        </h3>
+
+                        <p class="text-gray-500 text-xs mb-4">
+                            Prueba incluida, diseño fresco, blindado y larga duración.
+                        </p>
+
+                        <div class="text-2xl font-extrabold text-[#111111] mb-4 border-t border-b border-gray-50 py-2 bg-gray-50/50 text-center rounded-xl">
+                            $3,500
+                            <span class="text-xs text-gray-500 font-normal">MXN</span>
+                        </div>
+
+                        <button onclick="abrirModal('Paquete Quinceañera ($3,500)')" class="mt-auto block w-full bg-[#111111] hover:bg-[#d4af37] text-white text-center py-2.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-colors duration-300 cursor-pointer">
+                            Cotizar XV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NOVIA -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="img/NOVIA.webp" alt="Novia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <div class="absolute top-3 left-3 bg-[#111111]/80 backdrop-blur-sm text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">
+                            Novias
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col flex-grow text-left">
+                        <h3 class="text-lg font-bold text-[#111111] mb-1">
+                            Novia
+                        </h3>
+
+                        <p class="text-gray-500 text-xs mb-4">
+                            Kit de retoque, prueba previa y blindaje completo HD.
+                        </p>
+
+                        <div class="text-2xl font-extrabold text-[#111111] mb-4 border-t border-b border-gray-50 py-2 bg-gray-50/50 text-center rounded-xl">
+                            $4,000
+                            <span class="text-xs text-gray-500 font-normal">MXN</span>
+                        </div>
+
+                        <button onclick="abrirModal('Paquete Novia ($4,000)')" class="mt-auto block w-full bg-[#111111] hover:bg-[#d4af37] text-white text-center py-2.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-colors duration-300 cursor-pointer">
+                            Cotizar Novia
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA -->
+    <section id="galeria" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 text-center">
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-[#111111] mb-2">
+                Galería de Trabajos
+            </h2>
+
+            <p class="text-gray-500 max-w-lg mx-auto mb-16">
+                Resultados reales creados meticulosamente en nuestro estudio.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="relative h-[450px] rounded-3xl overflow-hidden shadow-md group">
+                    <img src="img/trabajo1.jpg" alt="Maquillaje Pro" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300">
+                        <span class="text-white text-lg font-bold tracking-wider uppercase border-b-2 border-[#d4af37] pb-1">
+                            Maquillaje
+                        </span>
+                    </div>
+                </div>
+
+                <div class="relative h-[450px] rounded-3xl overflow-hidden shadow-md group">
+                    <img src="img/trabajo2.jpg" alt="Uñas Premium" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300">
+                        <span class="text-white text-lg font-bold tracking-wider uppercase border-b-2 border-[#d4af37] pb-1">
+                            Diseño de Uñas
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENTANA EMERGENTE -->
+    <div id="modalCita" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden transition-all duration-300">
+        <div id="modalContenedor" class="bg-white rounded-3xl w-full max-w-md p-8 shadow-2xl relative mx-4 transform scale-95 transition-transform duration-300">
+
+            <button onclick="cerrarModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-[#111111]">
+                    Reserva tu Espacio
+                </h3>
+
+                <p class="text-gray-500 text-xs mt-1">
+                    Completa tus datos y coordina los detalles de tu cita directo en WhatsApp.
+                </p>
+            </div>
+
+            <form id="formCita" onsubmit="enviarWhatsApp(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                            Tu Nombre Completo
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            id="modalNombre"
+                            required
+                            placeholder="Ej. María López"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#d4af37] transition-colors"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                            Servicio Interesado
+                        </label>
+
+                        <select name="service" id="modalServicio" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#d4af37] bg-white transition-colors">
+                            <option value="Maquillaje Social ($650)">
+                                Maquillaje Social — $650 MXN
+                            </option>
+
+                            <option value="Maquillaje Social Glam ($750)">
+                                Maquillaje Social Glam — $750 MXN
+                            </option>
+
+                            <option value="Paquete Quinceañera ($3,500)">
+                                Paquete Quinceañera — $3,500 MXN
+                            </option>
+
+                            <option value="Paquete Novia ($4,000)">
+                                Paquete Novia — $4,000 MXN
+                            </option>
+
+                            <option value="Diseño de Uñas">
+                                Diseño de Uñas (A cotizar)
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                                Fecha Ideal
+                            </label>
+
+                            <input
+                                type="date"
+                                name="date"
+                                id="modalFecha"
+                                required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#d4af37] transition-colors"
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                                Hora Ideal
+                            </label>
+
+                            <input
+                                type="time"
+                                name="time"
+                                id="modalHora"
+                                required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#d4af37] transition-colors"
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#111111] hover:bg-[#d4af37] text-white font-bold text-sm uppercase tracking-widest py-3.5 rounded-xl shadow-lg transition-colors duration-300 mt-2 flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Confirmar por WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-[#111111] text-gray-400 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-gray-800">
+
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold text-white tracking-widest">
+                    NIKY GLAMM<span class="text-[#d4af37]">.</span>
+                </h3>
+
+                <p class="text-sm leading-relaxed">
+                    Tu espacio dedicado a la exaltación de la belleza individual y al cuidado profesional premium.
+                </p>
+
+                <div class="flex space-x-4 pt-2">
+                    <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-[#d4af37] hover:text-white rounded-full flex items-center justify-center text-white transition-colors">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-[#d4af37] hover:text-white rounded-full flex items-center justify-center text-white transition-colors">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-[#d4af37] hover:text-white rounded-full flex items-center justify-center text-white transition-colors">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-bold text-lg border-l-4 border-[#d4af37] pl-3">
+                    Enlaces
+                </h4>
+
+                <ul class="space-y-2.5 text-sm">
+                    <li>
+                        <a href="#" class="hover:text-white transition-colors">Inicio</a>
+                    </li>
+
+                    <li>
+                        <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+                    </li>
+
+                    <li>
+                        <a href="#precios" class="hover:text-white transition-colors">Precios</a>
+                    </li>
+
+                    <li>
+                        <a href="#galeria" class="hover:text-white transition-colors">Galería</a>
+                    </li>
+
+                    <li>
+                        <button onclick="abrirModal('Cita General')" class="hover:text-white transition-colors cursor-pointer">
+                            Reservar Cita
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-bold text-lg border-l-4 border-[#d4af37] pl-3">
+                    Horario
+                </h4>
+
+                <ul class="space-y-2.5 text-sm">
+                    <li class="flex justify-between">
+                        <span>Lunes - Viernes:</span>
+                        <span class="text-white">9:00 AM - 7:00 PM</span>
+                    </li>
+
+                    <li class="flex justify-between">
+                        <span>Sábado:</span>
+                        <span class="text-white">9:00 AM - 4:00 PM</span>
+                    </li>
+
+                    <li class="flex justify-between">
+                        <span>Domingo:</span>
+                        <span class="text-[#d4af37] font-semibold">Cerrado</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-bold text-lg border-l-4 border-[#d4af37] pl-3">
+                    Ubicación
+                </h4>
+
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-[#d4af37] mt-1"></i>
+                        <span>Calle Hoertencia y Calle Crisantemo #5 Cd Nezahualcoyotl</span>
+                    </li>
+
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-[#d4af37]"></i>
+                        <span>+52 5649094749</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs space-y-4 sm:space-y-0">
+            <p>&copy; 2026 Niky Glamm. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // FUNCIONALIDAD DEL CARRUSEL Y AUTENTICACIÓN
+        window.addEventListener('load', function () {
+            let indiceActual = 0;
+            const slides = document.querySelectorAll('.slide');
+
+            if (slides.length > 0) {
+                setInterval(() => {
+                    slides[indiceActual].classList.replace(
+                        'opacity-100',
+                        'opacity-0'
+                    );
+
+                    indiceActual = (indiceActual + 1) % slides.length;
+
+                    slides[indiceActual].classList.replace(
+                        'opacity-0',
+                        'opacity-100'
+                    );
+                }, 4000);
+            }
+
+            const nombreUsuario = localStorage.getItem('nombreUsuario');
+            const authContainer = document.getElementById('authContainer');
+
+            if (nombreUsuario && authContainer) {
+                authContainer.innerHTML = `
+                    <div class="relative group">
+                        <button class="font-bold text-[#111111] flex items-center gap-2 hover:text-[#d4af37] transition-colors">
+                            Bienvenida, ${nombreUsuario}
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+
+                        <div class="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-2xl shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                            <a href="dashboard.html" class="block px-4 py-2 text-sm text-gray-600 hover:bg-[#faf7f5] hover:text-[#d4af37]">
+                                Mi Panel
+                            </a>
+
+                            <button onclick="cerrarSesion()" class="block w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50">
+                                Cerrar Sesión
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        function cerrarSesion() {
+            localStorage.removeItem('nombreUsuario');
+            window.location.reload();
+        }
+
+        // MODAL Y WHATSAPP
+        const modal = document.getElementById('modalCita');
+        const modalContenedor = document.getElementById('modalContenedor');
+
+        function abrirModal(servicioPorDefecto) {
+            modal.classList.remove('hidden');
+
+            setTimeout(() => {
+                modalContenedor.classList.replace('scale-95', 'scale-100');
+            }, 10);
+
+            const nombreGuardado = localStorage.getItem('nombreUsuario');
+            const campoNombre = document.getElementById('modalNombre');
+            const campoServicio = document.getElementById('modalServicio');
+
+            if (nombreGuardado) {
+                campoNombre.value = nombreGuardado;
+                campoNombre.readOnly = true;
+            }
+
+            if (
+                servicioPorDefecto &&
+                servicioPorDefecto !== 'Cita General'
+            ) {
+                campoServicio.value = servicioPorDefecto;
+            }
+        }
+
+        function cerrarModal() {
+            modalContenedor.classList.replace('scale-100', 'scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        function enviarWhatsApp(event) {
+        event.preventDefault();
+
+        const nombre = document.getElementById('modalNombre').value;
+        const servicio = document.getElementById('modalServicio').value;
+        const fecha = document.getElementById('modalFecha').value;
+        const hora = document.getElementById('modalHora').value;
+
+        // Número de WhatsApp del negocio
+        const telefono = '525649094749';
+
+        const mensaje = `Hola, mi nombre es *${nombre}* y me gustaría agendar una cita para *${servicio}*. La fecha ideal es el *${fecha}* a las *${hora}*. ¡Quedo a la espera de confirmación!`;
+
+        const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+
+        window.open(url, '_blank');
+        cerrarModal();
+    }
+
+        // MODO OSCURO
+        const themeToggle = document.getElementById('theme-toggle');
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+
+            const icon = themeToggle.querySelector('i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        });
+    </script>
+</body>
+</html>
+
